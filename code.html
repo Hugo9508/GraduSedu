@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GraduSedu - Tu Futuro en Uruguay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec", // Royal Blue
+                        "secondary": "#10B981", // Energetic Teal/Green for CTAs
+                        "background-light": "#FFFFFF",
+                        "background-alt": "#F9FAFB",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.375rem", 
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111318] dark:text-white font-display overflow-x-hidden">
+
+<nav class="sticky top-0 z-40 w-full bg-white/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-[#f0f2f4] dark:border-gray-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-20">
+<div class="flex items-center gap-3">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 17.4264C16.7203 18.1174 20.2244 18.5217 24 18.5217C27.7756 18.5217 31.2797 18.1174 34.1739 17.4264C36.9144 16.7722 39.9967 15.2331 41.3563 14.1648L24.8486 40.6391C24.4571 41.267 23.5429 41.267 23.1514 40.6391L6.64374 14.1648C8.00331 15.2331 11.0856 16.7722 13.8261 17.4264Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M24 8C19.1919 8 14.9242 8.68098 11.9291 9.72276C10.4222 10.2469 9.34546 10.8254 8.68485 11.3686C8.0104 11.9233 8.00004 12.2359 8.00004 12.2612C8 12.2607 8.00004 12.261 8.00004 12.2612C8.00039 12.2667 8.00356 12.3152 8.02977 12.411C8.05721 12.5114 8.09919 12.6249 8.15052 12.7408C8.16216 12.767 8.17384 12.7925 8.18538 12.8168C9.44505 13.6897 12.0012 14.9346 14.2905 15.4811C17.0125 16.131 20.3587 16.5217 24 16.5217C27.6413 16.5217 30.9875 16.131 33.7095 15.4811C35.9788 14.9393 38.5103 13.7113 39.7813 12.8398C39.7989 12.8007 39.8168 12.7597 39.8346 12.7175C39.8949 12.5741 39.9436 12.4399 39.9748 12.3294C39.9875 12.2845 39.9944 12.2537 39.998 12.236C39.9857 12.1489 39.9006 11.8501 39.3151 11.3686C38.6545 10.8254 37.5778 10.2469 36.0709 9.72276C33.0758 8.68098 28.8081 8 24 8Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="text-xl font-bold tracking-tight text-[#111318] dark:text-white">GraduSedu</span>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary transition-colors" href="#section-proceso">Proceso</a>
+<a class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary transition-colors" href="#section-beneficios">Beneficios</a>
+<a class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary transition-colors" href="#section-faq">Testimonios</a>
+<button class="cta-consultar bg-secondary hover:bg-secondary/90 text-white text-sm font-bold px-5 py-2.5 rounded-lg transition-all shadow-sm">
+                        Consultar Requisitos
+                    </button>
+</div>
+<div class="md:hidden">
+<button id="btn-mobile-menu" class="text-gray-600 dark:text-gray-200 p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</div>
+</nav>
+
+<!-- MOBILE NAV OVERLAY -->
+<div id="mobile-menu-overlay" class="hidden fixed inset-0 z-30 flex flex-col bg-white dark:bg-background-dark">
+  <div class="flex items-center justify-between px-4 h-20 border-b border-gray-100 dark:border-gray-800">
+    <div class="flex items-center gap-3">
+      <div class="size-8 text-primary">
+        <svg class="w-full h-full" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M13.8261 17.4264C16.7203 18.1174 20.2244 18.5217 24 18.5217C27.7756 18.5217 31.2797 18.1174 34.1739 17.4264C36.9144 16.7722 39.9967 15.2331 41.3563 14.1648L24.8486 40.6391C24.4571 41.267 23.5429 41.267 23.1514 40.6391L6.64374 14.1648C8.00331 15.2331 11.0856 16.7722 13.8261 17.4264Z" fill="currentColor"></path><path clip-rule="evenodd" d="M24 8C19.1919 8 14.9242 8.68098 11.9291 9.72276C10.4222 10.2469 9.34546 10.8254 8.68485 11.3686C8.0104 11.9233 8.00004 12.2359 8.00004 12.2612C8 12.2607 8.00004 12.261 8.00004 12.2612C8.00039 12.2667 8.00356 12.3152 8.02977 12.411C8.05721 12.5114 8.09919 12.6249 8.15052 12.7408C8.16216 12.767 8.17384 12.7925 8.18538 12.8168C9.44505 13.6897 12.0012 14.9346 14.2905 15.4811C17.0125 16.131 20.3587 16.5217 24 16.5217C27.6413 16.5217 30.9875 16.131 33.7095 15.4811C35.9788 14.9393 38.5103 13.7113 39.7813 12.8398C39.7989 12.8007 39.8168 12.7597 39.8346 12.7175C39.8949 12.5741 39.9436 12.4399 39.9748 12.3294C39.9875 12.2845 39.9944 12.2537 39.998 12.236C39.9857 12.1489 39.9006 11.8501 39.3151 11.3686C38.6545 10.8254 37.5778 10.2469 36.0709 9.72276C33.0758 8.68098 28.8081 8 24 8Z" fill="currentColor" fill-rule="evenodd"></path></svg>
+      </div>
+      <span class="text-xl font-bold tracking-tight text-[#111318] dark:text-white">GraduSedu</span>
+    </div>
+    <button id="btn-mobile-close" class="text-gray-600 dark:text-gray-200 p-2">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+  <nav class="flex-1 flex flex-col gap-1 p-6">
+    <a href="#section-proceso" class="mobile-nav-link text-lg font-semibold text-gray-700 dark:text-gray-200 hover:text-primary px-4 py-3 rounded-xl hover:bg-primary/5 transition-colors">Proceso</a>
+    <a href="#section-beneficios" class="mobile-nav-link text-lg font-semibold text-gray-700 dark:text-gray-200 hover:text-primary px-4 py-3 rounded-xl hover:bg-primary/5 transition-colors">Beneficios</a>
+    <a href="#section-faq" class="mobile-nav-link text-lg font-semibold text-gray-700 dark:text-gray-200 hover:text-primary px-4 py-3 rounded-xl hover:bg-primary/5 transition-colors">Testimonios</a>
+    <div class="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800">
+      <button class="cta-consultar w-full bg-secondary hover:bg-secondary/90 text-white text-base font-bold px-5 py-3.5 rounded-xl transition-all shadow-sm">Consultar Requisitos</button>
+    </div>
+  </nav>
+</div>
+
+<section class="relative overflow-hidden py-12 lg:py-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+<div class="flex flex-col gap-6 max-w-2xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 w-fit border border-blue-100 dark:border-blue-800">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-xs font-semibold text-primary dark:text-blue-300 uppercase tracking-wide">Validación Oficial 2024</span>
+</div>
+<h1 class="text-4xl lg:text-5xl xl:text-6xl font-black text-[#111318] dark:text-white leading-tight tracking-tight">
+                        Título de Bachiller en 6 meses: <span class="text-primary">El método más rápido</span> y garantizado
+                    </h1>
+<p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-lg">
+                        Para migrantes que necesitan estudiar y trabajar al mismo tiempo con validación legal en Uruguay.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 pt-2">
+<button class="cta-consultar flex items-center justify-center gap-2 bg-secondary hover:bg-secondary/90 text-white text-base font-bold px-8 py-4 rounded-xl shadow-lg shadow-secondary/20 transition-all hover:-translate-y-0.5">
+<span>Consultar Requisitos</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="btn-como-funciona flex items-center justify-center gap-2 bg-white dark:bg-white/10 text-[#111318] dark:text-white border border-gray-200 dark:border-gray-700 hover:border-primary/50 text-base font-medium px-8 py-4 rounded-xl transition-all">
+<span>Cómo funciona</span>
+</button>
+</div>
+<div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 pt-4">
+<div class="flex -space-x-2">
+<div class="size-8 rounded-full border-2 border-white dark:border-gray-800 bg-gray-200 bg-cover bg-center" data-alt="Portrait of a smiling student" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC3SD6WFik-cqfFlZ8F4pS4jCks6O57tdu_vvpMZIJ_jyV2T8o-QC5p1kDG2nPjHGH8xOeOcJWt5l9OpVdTDNgl3wY46mziVMAYyHx6-TTq-1NmhVPaD5SFf-AsZJpvnQjeW73CEIQaSy4d5cQCPWNlQ3Kshlt6KMsA68k1mqy9sgEw5kanUhMmqe6jSlnnjxqgvN7UbJdMN4TOqQPELBUUQc3uO-0sxmKwstFRpWBaaw624ygcNagY7kSf-CjJwhFaFl4y17XUWrA")'></div>
+<div class="size-8 rounded-full border-2 border-white dark:border-gray-800 bg-gray-200 bg-cover bg-center" data-alt="Portrait of a young professional" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAQHP-SuuLLjIQuJiArVQKXEUazhnG-FHLxEKjFLkXD9a0RVt-vIAFZlz-RkeoZcxtJX5LMW5l59KFOirT4pWoAZOjTV8IfzlaaWbxp3a9d9vfdkJeoLjPWoCbQ_4uMpIeDm26JGS0NOCveNfwJ1X-PWbyQH9GDzEc2C7Pu_HWurSOu2hTowyco37RCJBGyt4ShzxGys8F37ne-ZHEz4UycZEjcQ7lFghCut2NrEL5CSKscpcbIKzD6IOWxlRaewEpaPAtBwFOXVpo")'></div>
+<div class="size-8 rounded-full border-2 border-white dark:border-gray-800 bg-gray-200 bg-cover bg-center" data-alt="Portrait of a happy graduate" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBXKLdjK3drTxr-HSf6qW9b9jmhd9Em-tswRkBjcTLf3ojiL77Yy1Rt7IEmx_4RKHt1-G4YDYCnkeMenVT5wWSaio8AXKtPeLNtI9hiD4OU9pKcbGWRl99bqokzEHMy3bSK8dNLBGuN5tLoRMWjizUEUZnkDVPp96GiItjkqoWREvdZix8WMhTKjxtv3he-omOntEwXOptL7V1_h2WjunQVIwmGY-WVZuSotVP-Lj1oRVHfo2sB6pN7BRBcN4HWDRpSUofd_pGmA7k")'></div>
+</div>
+<p>Más de <span class="font-bold text-[#111318] dark:text-white">1,200 estudiantes</span> ya se graduaron.</p>
+</div>
+</div>
+<div class="relative lg:h-[600px] w-full flex items-center justify-center lg:justify-end">
+<div class="relative z-10 w-full h-full max-h-[500px] lg:max-h-full rounded-2xl overflow-hidden shadow-2xl">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center bg-no-repeat" data-alt="Young energetic student smiling while holding books outdoors" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBDgQaCIF3StbXZSUWhmu-hsx1l0VwssZBwP_4O36u864-TG-YnXn4JnsIpnMn3Y3ICJAIA_k-CvcYOND8h76ULWf4pAo_aqcuJM6DSsn4I0lczI4hNhkq-eYcylzmnpOtd3alZzPZL7or0gknDHwoN9OEAQroj25-p9lJ_yVNDNmLOAw9wnrKEXcDku-VpW077hV-HvVW0zJARu_lb5k-Wjo__XDwMgbpdjtwjIGFSFvoKCe51aZcePRTs0gcJShoM7u_BzocT5p0");'>
+</div>
+<div class="absolute bottom-6 left-6 right-6 z-20">
+<div class="bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm p-4 rounded-xl shadow-lg border border-white/20">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-secondary">verified</span>
+<span class="font-bold text-sm text-[#111318] dark:text-white">Validado por Expertos</span>
+</div>
+<p class="text-xs text-gray-600 dark:text-gray-300">"Logré convalidar mis estudios en tiempo récord y ahora estoy cursando la universidad en Montevideo."</p>
+</div>
+</div>
+</div>
+<div class="absolute -top-10 -right-10 size-64 bg-primary/10 rounded-full blur-3xl -z-10"></div>
+<div class="absolute -bottom-10 -left-10 size-64 bg-secondary/10 rounded-full blur-3xl -z-10"></div>
+</div>
+</div>
+</div>
+</section>
+<div class="border-y border-gray-100 dark:border-gray-800 bg-background-alt dark:bg-gray-900/50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-12 bg-primary/10 rounded-full text-primary">
+<span class="material-symbols-outlined">public</span>
+</div>
+<div>
+<h3 class="font-bold text-sm uppercase tracking-wide text-gray-900 dark:text-white">Expertos en Mercosur</h3>
+<p class="text-xs text-gray-500 dark:text-gray-400">Validación legal garantizada</p>
+</div>
+</div>
+<div class="flex flex-wrap justify-center gap-8 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="h-8 w-auto flex items-center gap-2 font-bold text-gray-400 text-lg">
+<span class="material-symbols-outlined">school</span> EDU.INT
+                    </div>
+<div class="h-8 w-auto flex items-center gap-2 font-bold text-gray-400 text-lg">
+<span class="material-symbols-outlined">gavel</span> LEGAL.UY
+                    </div>
+<div class="h-8 w-auto flex items-center gap-2 font-bold text-gray-400 text-lg">
+<span class="material-symbols-outlined">workspace_premium</span> CERT.ISO
+                    </div>
+</div>
+</div>
+</div>
+<section id="section-proceso" class="py-20 bg-white dark:bg-background-dark">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 max-w-3xl mx-auto">
+<h2 class="text-3xl md:text-4xl font-bold text-[#111318] dark:text-white mb-4">Tu Camino al Título en 3 Pasos</h2>
+<p class="text-gray-600 dark:text-gray-300">Hemos simplificado el proceso burocrático para que obtengas tu validación oficial de la manera más rápida posible.</p>
+</div>
+<div class="max-w-3xl mx-auto mb-16">
+<div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-900 rounded-xl p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+<div class="flex gap-3">
+<div class="mt-1 flex-shrink-0 text-primary">
+<span class="material-symbols-outlined">info</span>
+</div>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-white text-sm uppercase tracking-wide mb-1">Requisitos Básicos</h4>
+<p class="text-sm text-gray-600 dark:text-gray-300">Para iniciar el trámite es indispensable ser mayor de <strong>18 años</strong> y contar con documento de identidad vigente (Cédula y Pasaporte).</p>
+</div>
+</div>
+<div class="flex-shrink-0 hidden sm:block">
+<span class="material-symbols-outlined text-gray-300 text-4xl">fingerprint</span>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="hidden lg:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-100 dark:bg-gray-800 -translate-y-1/2 z-0"></div>
+<div class="grid lg:grid-cols-3 gap-8 relative z-10">
+<div class="group bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl p-8 shadow-sm hover:shadow-xl hover:border-primary/20 transition-all duration-300">
+<div class="mb-6 flex items-center justify-between">
+<div class="size-14 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-primary flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-3xl">edit_document</span>
+</div>
+<span class="text-5xl font-black text-gray-100 dark:text-gray-800 group-hover:text-primary/10 transition-colors">01</span>
+</div>
+<h3 class="text-xl font-bold text-[#111318] dark:text-white mb-3 group-hover:text-primary transition-colors">Inscripción Simplificada</h3>
+<p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                            Completa nuestro formulario inteligente en minutos. Solo necesitas tus datos básicos para comenzar el proceso de evaluación.
+                        </p>
+</div>
+<div class="group bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl p-8 shadow-sm hover:shadow-xl hover:border-primary/20 transition-all duration-300">
+<div class="mb-6 flex items-center justify-between">
+<div class="size-14 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-primary flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-3xl">folder_managed</span>
+</div>
+<span class="text-5xl font-black text-gray-100 dark:text-gray-800 group-hover:text-primary/10 transition-colors">02</span>
+</div>
+<h3 class="text-xl font-bold text-[#111318] dark:text-white mb-3 group-hover:text-primary transition-colors">Gestión de Documentos</h3>
+<p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                            Nuestro equipo legal se encarga de las apostillas y validaciones ante los entes educativos. Tú relájate, nosotros gestionamos.
+                        </p>
+</div>
+<div class="group bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl p-8 shadow-sm hover:shadow-xl hover:border-primary/20 transition-all duration-300">
+<div class="mb-6 flex items-center justify-between">
+<div class="size-14 rounded-xl bg-green-50 dark:bg-green-900/20 text-secondary flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-3xl">school</span>
+</div>
+<span class="text-5xl font-black text-gray-100 dark:text-gray-800 group-hover:text-secondary/10 transition-colors">03</span>
+</div>
+<h3 class="text-xl font-bold text-[#111318] dark:text-white mb-3 group-hover:text-secondary transition-colors">Título en Mano</h3>
+<p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                            Recibe tu diploma legalizado digitalmente o en físico, listo para presentar en universidades o trabajos en Uruguay.
+                        </p>
+</div>
+</div>
+</div>
+<div class="mt-12 flex flex-col items-center gap-4">
+<button class="cta-consultar inline-flex items-center justify-center gap-2 bg-secondary hover:bg-secondary/90 text-white font-bold px-8 py-3 rounded-lg shadow-md transition-all">
+<span>Iniciar mi trámite ahora</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="cta-agendar inline-flex items-center justify-center gap-2 text-primary hover:text-primary/80 font-semibold px-6 py-2 rounded-lg hover:bg-primary/5 transition-all text-sm border border-transparent hover:border-primary/10">
+<span class="material-symbols-outlined text-lg">calendar_month</span>
+<span>Agendar Consulta con un Especialista</span>
+</button>
+</div>
+</div>
+</section>
+<section id="section-beneficios" class="py-20 bg-background-alt dark:bg-[#0c111a]">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-2 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-5 flex flex-col gap-6">
+<h2 class="text-3xl md:text-4xl font-bold text-[#111318] dark:text-white">
+                        ¿Por qué elegir nuestro programa?
+                    </h2>
+<p class="text-gray-600 dark:text-gray-300 text-lg">
+                        Diseñamos una solución pensando específicamente en las necesidades y desafíos de la comunidad migrante en Uruguay.
+                    </p>
+<ul class="flex flex-col gap-4 mt-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">check_circle</span>
+<div>
+<strong class="block text-[#111318] dark:text-white">Sin exámenes de ingreso</strong>
+<span class="text-sm text-gray-500 dark:text-gray-400">Validamos tus antecedentes académicos previos.</span>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">check_circle</span>
+<div>
+<strong class="block text-[#111318] dark:text-white">Soporte por WhatsApp 24/7</strong>
+<span class="text-sm text-gray-500 dark:text-gray-400">Dudas resueltas al instante por humanos.</span>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">check_circle</span>
+<div>
+<strong class="block text-[#111318] dark:text-white">Garantía de satisfacción</strong>
+<span class="text-sm text-gray-500 dark:text-gray-400">Si no se valida tu título, te devolvemos el dinero.</span>
+</div>
+</li>
+</ul>
+</div>
+<div class="lg:col-span-7">
+<div class="grid sm:grid-cols-2 gap-4">
+<div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 hover:-translate-y-1 transition-transform">
+<div class="bg-primary/10 w-12 h-12 rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined">language</span>
+</div>
+<h3 class="font-bold text-lg text-[#111318] dark:text-white mb-2">Accesibilidad Total</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Estudia y tramita desde cualquier departamento de Uruguay o incluso antes de llegar.</p>
+</div>
+<div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 hover:-translate-y-1 transition-transform">
+<div class="bg-secondary/10 w-12 h-12 rounded-lg flex items-center justify-center text-secondary mb-4">
+<span class="material-symbols-outlined">savings</span>
+</div>
+<h3 class="font-bold text-lg text-[#111318] dark:text-white mb-2">Costo Efectivo</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Planes de pago en cuotas y precios ajustados a la realidad del migrante.</p>
+</div>
+<div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 hover:-translate-y-1 transition-transform">
+<div class="bg-purple-100 dark:bg-purple-900/20 w-12 h-12 rounded-lg flex items-center justify-center text-purple-600 mb-4">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<h3 class="font-bold text-lg text-[#111318] dark:text-white mb-2">Validez Legal</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Reconocido por ANEP y válido para ingreso a UDELAR y trabajos públicos.</p>
+</div>
+<div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 hover:-translate-y-1 transition-transform">
+<div class="bg-orange-100 dark:bg-orange-900/20 w-12 h-12 rounded-lg flex items-center justify-center text-orange-600 mb-4">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<h3 class="font-bold text-lg text-[#111318] dark:text-white mb-2">Rapidez</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Procesos optimizados que reducen el tiempo de espera hasta en un 60%.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="section-faq" class="py-20 bg-white dark:bg-background-dark">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<h2 class="text-3xl md:text-4xl font-bold text-[#111318] dark:text-white mb-4">Preguntas Frecuentes</h2>
+<p class="text-gray-600 dark:text-gray-300">Resolvemos las dudas más comunes de nuestros estudiantes.</p>
+</div>
+<div class="space-y-4">
+<details class="group bg-background-alt dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 overflow-hidden transition-all duration-300 open:shadow-md">
+<summary class="flex justify-between items-center cursor-pointer p-6 list-none text-lg font-bold text-[#111318] dark:text-white">
+<span>¿Cuánto tiempo demora el proceso?</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-primary">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-gray-800 pt-4">
+<p>Gracias a nuestro sistema de nivelación acelerada para adultos, puedes completar el programa académico en tan solo 6 meses. Una vez finalizado, iniciamos la gestión de legalización internacional inmediata.</p>
+</div>
+</details>
+<details class="group bg-background-alt dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 overflow-hidden transition-all duration-300 open:shadow-md">
+<summary class="flex justify-between items-center cursor-pointer p-6 list-none text-lg font-bold text-[#111318] dark:text-white">
+<span>¿Tengo que viajar para rendir exámenes?</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-primary">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-gray-800 pt-4">
+<p>No. Todo el proceso, desde la inscripción hasta los exámenes finales, se realiza de forma 100% remota. Puedes estudiar desde tu celular o computadora sin moverte de tu casa en Uruguay.</p>
+</div>
+</details>
+<details class="group bg-background-alt dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 overflow-hidden transition-all duration-300 open:shadow-md">
+<summary class="flex justify-between items-center cursor-pointer p-6 list-none text-lg font-bold text-[#111318] dark:text-white">
+<span>No tengo el certificado de mi país (Cuba/Venezuela), ¿puedo inscribirme?</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-primary">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-gray-800 pt-4">
+<p>Sí. Contamos con protocolos especiales para personas que no tienen acceso a sus documentos académicos originales. Realizamos una evaluación de competencias que te permite validar tus conocimientos previos e iniciar tu bachillerato sin demoras.</p>
+</div>
+</details>
+<details class="group bg-background-alt dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 overflow-hidden transition-all duration-300 open:shadow-md">
+<summary class="flex justify-between items-center cursor-pointer p-6 list-none text-lg font-bold text-[#111318] dark:text-white">
+<span>¿Cómo recibo mi título físico?</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-primary">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-gray-800 pt-4">
+<p>Nosotros nos encargamos de la logística internacional. Recibirás tu certificado con el Apostillado de Haga, listo para presentarlo ante las autoridades uruguayas. Te entregamos un documento con plena validez internacional.</p>
+</div>
+</details>
+</div>
+</div>
+</section>
+<section class="py-16 md:py-24 bg-primary text-white relative overflow-hidden">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+<div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+<h2 class="text-3xl md:text-5xl font-black mb-6 tracking-tight">¿Listo para dar el siguiente paso?</h2>
+<p class="text-blue-100 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+                No dejes que la burocracia frene tus sueños. Consulta los requisitos hoy mismo y recibe una asesoría gratuita.
+            </p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="cta-consultar bg-secondary hover:bg-secondary/90 text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-transform hover:scale-105">
+                    Consultar Requisitos Gratis
+                </button>
+<button class="cta-agendar bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-8 py-4 rounded-xl backdrop-blur-sm transition-colors">
+                    Hablar con un Asesor
+                </button>
+</div>
+</div>
+</section>
+<footer class="bg-background-dark text-white pt-16 pb-8 border-t border-gray-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+<div class="col-span-1 md:col-span-2 lg:col-span-1">
+<div class="flex items-center gap-2 text-white mb-6">
+<div class="size-6 text-primary">
+<svg class="w-full h-full" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 17.4264C16.7203 18.1174 20.2244 18.5217 24 18.5217C27.7756 18.5217 31.2797 18.1174 34.1739 17.4264C36.9144 16.7722 39.9967 15.2331 41.3563 14.1648L24.8486 40.6391C24.4571 41.267 23.5429 41.267 23.1514 40.6391L6.64374 14.1648C8.00331 15.2331 11.0856 16.7722 13.8261 17.4264Z" fill="currentColor"></path>
+</svg>
+</div>
+<span class="text-lg font-bold">GraduSedu</span>
+</div>
+<p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Ayudamos a migrantes a validar sus estudios secundarios en Uruguay de forma rápida, legal y online.
+                    </p>
+<div class="flex gap-4">
+<a class="text-gray-400 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined">thumb_up</span></a>
+<a class="text-gray-400 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined">photo_camera</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-white mb-6">Servicios</h4>
+<ul class="space-y-3 text-sm text-gray-400">
+<li><a class="hover:text-primary transition-colors" href="#">Validación Secundaria</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Traducción de Notas</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Apostillado Legal</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Asesoría Universitaria</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-white mb-6">Compañía</h4>
+<ul class="space-y-3 text-sm text-gray-400">
+<li><a class="hover:text-primary transition-colors" href="#">Sobre Nosotros</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Testimonios</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Blog de Migrantes</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contacto</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-white mb-6">Contacto</h4>
+<ul class="space-y-4 text-sm text-gray-400">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">location_on</span>
+<span>Av. 18 de Julio 1234, Of. 501<br/>Montevideo, Uruguay</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">mail</span>
+<span>consultas@gradusedu.uy</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">call</span>
+<span>+598 99 123 456</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-sm text-gray-500">© 2024 GraduSedu Uruguay. Todos los derechos reservados.</p>
+<div class="flex gap-6 text-sm text-gray-500">
+<a class="hover:text-white transition-colors" href="#">Privacidad</a>
+<a class="hover:text-white transition-colors" href="#">Términos</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+
+<script>
+// ============================================================
+// 1. MOBILE NAV TOGGLE
+// ============================================================
+(function () {
+  var overlay = document.getElementById('mobile-menu-overlay')
+  var btnOpen  = document.getElementById('btn-mobile-menu')
+  var btnClose = document.getElementById('btn-mobile-close')
+
+  function openMobileMenu() {
+    overlay.classList.remove('hidden')
+    overlay.classList.add('flex')
+    document.body.style.overflow  'hidden'
+  }
+  function closeMobileMenu() {
+    overlay.classList.add('hidden')
+    overlay.classList.remove('flex')
+    document.body.style.overflow ''
+  }
+
+  btnOpen.addEventListener('click' openMobileMenu)
+  btnClose.addEventListener('click' closeMobileMenu)
+
+  // Fechar ao clicar em link mobile
+  document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+    link.addEventListener('click' closeMobileMenu)
+  })
+
+  // Fechar o menu mobile quando os CTAs dentro dele são clicados
+  overlay.querySelectorAll('.cta-consultar').forEach(function (btn) {
+    btn.addEventListener('click' closeMobileMenu)
+  })
+})()
+
+// ============================================================
+// 2. SMOOTH SCROLL para links nav (desktop + mobile)
+// ============================================================
+(function () {
+  document.querySelectorAll('a[href^="#section-"]').forEach(function (link) {
+    link.addEventListener('click' function (e) {
+      e.preventDefault()
+      var target = document.querySelector(link.getAttribute('href'))
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' block 'start' })
+      }
+    })
+  })
+
+  // "Cómo funciona" → scroll to proceso
+  document.querySelectorAll('.btn-como-funciona').forEach(function (btn) {
+    btn.addEventListener('click' function () {
+      var target = document.getElementById('section-proceso')
+      if (target) target.scrollIntoView({ behavior: 'smooth' block: 'start' })
+    })
+  })
+})()
+
+// ============================================================
+// 3. CTAs → abre el chatbot de Dify
+// ============================================================
+(function () {
+  function openDifyChat() {
+    var bubble = document.getElementById('dify-chatbot-bubble-button')
+    if (bubble) bubble.click()
+  }
+
+  document.querySelectorAll('.cta-consultar, .cta-agendar').forEach(function (btn) {
+    btn.addEventListener('click' function () {
+      openDifyChat()
+    })
+  })
+})()
+
+</script>
+
+<!-- Dify Chatbot Embed -->
+<script>
+  window.difyChatbotConfig = {
+    token: 'Sj3oAxymMAOwei7N'
+    inputs: {}
+    systemVariables: {}
+    userVariables: {}
+  }
+</script>
+<script
+  src="https://udify.app/embed.min.js"
+  id="Sj3oAxymMAOwei7N"
+  defer>
+</script>
+<style>
+  #dify-chatbot-bubble-button {
+    background-color: #1C64F2 !important
+  }
+  #dify-chatbot-bubble-window {
+    width: 24rem !important
+    height: 40rem !important
+  }
+</style>
+</body></html>
+      <div class="flex flex-col gap-1 items-end">
+        <div class="bg-primary p-3 rounded-2xl rounded-br-none shadow-sm">
+          <p class="text-sm text-white leading-snug"> </p>
+        </div>
+        <span class="text-[10px] text-gray-400 mr-1"></span>
+      </div>
+      <div class="size-6 rounded-full bg-primary/10 flex-shrink-0 flex items-center justify-center text-primary border border-primary/20">
+        <span class="text-[10px] font-bold"></span>
+      </div>
+      <div class="bg-white dark:bg-gray-800 p-3 rounded-2xl rounded-bl-none shadow-sm border border-gray-100 dark:border-gray-700">
+        <div class="flex gap-1 items-center h-4">
+          <span class="inline-block size-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay:0ms"></span>
+          <span class="inline-block size-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay:150ms"></span>
+          <span class="inline-block size-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay:300ms"></span>
+        </div>
+      </div>
+      <div class="size-6 rounded-full bg-primary/10 flex-shrink-0 flex items-center justify-center text-primary border border-primary/20">
+        <span class="text-[10px] font-bold"></span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <div class="bg-white dark:bg-gray-800 p-3 rounded-2xl rounded-bl-none shadow-sm border border-gray-100 dark:border-gray-700">
+          <p class="text-sm text-gray-700 dark:text-gray-200 leading-snug"></p>
+        </div> 
+        <span class="text-[10px] text-gray-400 ml-1"></span>
+      </div>
+</script>
+</body></html>
